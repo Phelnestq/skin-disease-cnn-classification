@@ -1,76 +1,77 @@
-# Multiclass Skin Disease Classification using CNN
-![image](images/image1.jpg)
+# Multi-Class Image Classification — Skin Disease Detection 🔬🧠
 
-Skin diseases come in various forms and can significantly impact an individual's overall health and well-being. Accurate diagnosis is crucial, as some skin disorders, such as various types of skin cancer, can be life-threatening. Dermatologists often face challenges in categorizing and diagnosing skin conditions accurately, which is why cutting-edge technologies like deep learning algorithms are being explored to enhance dermatological diagnostics. This project aims to build a Convolutional Neural Network (CNN) model that can classify nine different types of skin diseases with over 70% precision.
-We applied data augmentation to alleviate the overfitting and class-imbalance problems. The classifier has been built with transfer learning technique using a pretrained VGG16 model. The final classifer achieved a precision of 73.2% on validation data. You can check out the notebook that goes along to follow all the steps which have been taken to build the model.
+A deep learning group project building a Convolutional Neural Network (CNN) to classify multiple types of skin diseases from images, supporting early diagnosis and clinical decision-making.
 
-## Data
-The classifier has been trained using International Skin Imaging Collaboration (ISIC) Skin Cancer dataset: [data](data_cnn) which contains 2357 images of malignant and benign oncological diseases with nine categories of pigmented skin lesions/skin diseases.
+> **Type:** Group project — Moringa School Data Science Programme (2023)
+> **My contributions:** Data cleaning & preprocessing, Exploratory Data Analysis (EDA), and data visualizations
 
-## Model Architecture
-![Architecture](images/image2.png)
+---
 
-The CNN model architecture above is designed to handle the multiclass classification of the 9 skin diseases in our data. It incorporates convolutional layers for feature extraction and dense layers for classification. The model's performance metrics and validation results are discussed in the "Results" section.
+## Project Overview
 
-## How to Run the App
-### Method 1
-•Run the [script](CNN.py) file
+Skin disease diagnosis traditionally relies on expert dermatologists, which limits accessibility in low-resource settings. This project explores whether a CNN model can accurately classify multiple skin disease categories from images, potentially supporting faster and more accessible diagnosis.
 
-•Go to [app URL]() on your browser
+---
 
-•Use the Choose button to browse and upload the image you want
+## My Contributions
 
-•Hit Predict to get the results.
+### Data Cleaning & Preprocessing
+- Audited the image dataset for corrupted, duplicated, or mislabelled samples
+- Standardised image dimensions and colour channels for model input consistency
+- Applied normalisation and augmentation pipelines (flipping, rotation, zoom) to improve model generalisation
+- Split dataset into training, validation and test sets with stratified sampling to handle class imbalance
 
-### Method 2
-•Deploy it to Azure Webapp or Heroku App through github repository
+### Exploratory Data Analysis (EDA)
+- Analysed class distribution across disease categories — identified and documented class imbalance
+- Examined image quality, resolution consistency, and colour distribution across classes
+- Investigated pixel intensity distributions per class to understand visual separability
 
-•Go to url generated after deployment on your browser
+### Visualizations
+- Sample image grids per disease class for visual inspection
+- Class distribution bar charts highlighting imbalance
+- Pixel intensity histograms per category
+- Training/validation accuracy and loss curves
+- Confusion matrix heatmap for model evaluation
 
-•Use the Choose button to browse and upload the image you want
+---
 
-•Hit Predict to get the results.
+## Modelling (Team)
 
-## Libraries used
-• numpy
+The team designed and trained a **Convolutional Neural Network (CNN)** for multi-class image classification:
 
-• keras
+- Architecture: Sequential CNN with convolutional, pooling, dropout and dense layers
+- Framework: TensorFlow / Keras
+- Training: Early stopping and learning rate scheduling to prevent overfitting
+- Evaluation: Accuracy, loss curves, confusion matrix, and classification report
 
-• tensorflow-cpu==2.5.0
+---
 
-• pandas
+## Tech Stack
 
-• matplotlib
+- **Python** — numpy, pandas, matplotlib, seaborn
+- **Deep Learning** — TensorFlow, Keras
+- **Image processing** — OpenCV, PIL
+- **Evaluation** — scikit-learn (confusion matrix, classification report)
 
-• pillow
+---
 
-• streamlit
+## Key Findings
 
-• seaborn
+- Data augmentation significantly improved model generalisation on unseen images
+- Class imbalance was a key challenge — addressed through stratified sampling and augmentation
+- The CNN achieved strong performance on the majority classes with more limited accuracy on underrepresented disease categories
+- Visual inspection of misclassified images revealed that visually similar conditions were the main source of error
 
-##  Multi_Class_Image_Classification_Project_Final.ipynb
-This is the Notebook used to define and train the model: [Final Notebook](Multi_Class_Image_Classification_Project_Final_(1).ipynb)
+---
 
-## Application
-This is the streamlit app that needs to run in order to use the webapp: [App](CNN.py)
+## Limitations
 
-## FInal saved model name
-Contains the weights of the best model: [Best model]()
+- Dataset size limited generalisation on minority classes
+- Model not validated on external clinical datasets
+- Real-world deployment would require regulatory approval and clinical validation
 
-## CNN Model Summary
-![Model Summary](images/image3.jpg)
-  
-## Results
-![Mpdel comparison](images/image4.jpg)
+---
 
-## Conclusion
-A validation precision of 73%  implies that our model is able to predict correct classes of the nine classes with a 73% probability of success. There is a 27% chance of our model classifying an image into a wrong class.
+## Authors
 
-  
-## Recommendations
-To build upon our success and advance the model, we recommend the following:
-* The model can be used to predict Basal cell carcinoma and Nevus because it shows good predictions.
-* Obtain a larger image data for training the model.
-* Seek data from multiple sources and geographical regions.
-* Collect data that spans different time periods and age groups.
-  
+Group project — Moringa School Data Science Programme, 2023
